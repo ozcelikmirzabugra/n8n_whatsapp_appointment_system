@@ -1,0 +1,777 @@
+{
+  "name": "Appointment AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.body.data.key.remoteJid }}",
+        "contextWindowLength": 50
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -1280,
+        140
+      ],
+      "id": "4cdb134f-29e2-4789-be9e-a6d26df3bcc8",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1xyvqvC1mO8XYFtpqiY8itkBJBh38TBElF77sMPyl4Wg",
+          "mode": "list",
+          "cachedResultName": "Customer Appointment List",
+          "cachedResultUrl": "docs link"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Appointment",
+          "cachedResultUrl": "docs link"
+
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Appointment No",
+              "lookupValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('values0_Value', `Customer appointment no`, 'string') }}"
+            }
+          ]
+        },
+        "combineFilters": "OR",
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.6,
+      "position": [
+        -1100,
+        140
+      ],
+      "id": "93d67d08-f259-4346-8df4-f84c422c8a1c",
+      "name": "customer_appointment_list",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "T8lHZo3iR5dscL6w",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1xyvqvC1mO8XYFtpqiY8itkBJBh38TBElF77sMPyl4Wg",
+          "mode": "list",
+          "cachedResultName": "Customer Appointment List",
+          "cachedResultUrl": "docs link"
+
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Appointment",
+          "cachedResultUrl": "docs link"
+
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Appointment No": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Appointment_No__using_to_match_', ``, 'string') }}",
+            "Date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Date', `Date to be updated or current date\nExample: 15/05/2025`, 'string') }}",
+            "Service": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Service', ``, 'string') }}",
+            "Service Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Service_Status', `completed,\nwaiting,\ncancelled\noptions available`, 'string') }}",
+            "cancellation date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('cancellation_date', `current date time when cancellation is made:\nexample: 16/07/2025 13:42`, 'string') }}",
+            "Service Price": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Service_Price', ``, 'string') }}",
+            "Time": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Time', `Time to be updated or current time\nExample: 08:50`, 'string') }}",
+            "eventid": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('eventid', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "Appointment No"
+          ],
+          "schema": [
+            {
+              "id": "eventid",
+              "displayName": "eventid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Appointment No",
+              "displayName": "Appointment No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name Surname",
+              "displayName": "Name Surname",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Service",
+              "displayName": "Service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service Price",
+              "displayName": "Service Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Service Status",
+              "displayName": "Service Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cancellation date",
+              "displayName": "cancellation date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.6,
+      "position": [
+        -740,
+        140
+      ],
+      "id": "4a031fd7-a99f-48e9-b334-a0d952692663",
+      "name": "customer_appointment_update",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "T8lHZo3iR5dscL6w",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1xyvqvC1mO8XYFtpqiY8itkBJBh38TBElF77sMPyl4Wg",
+          "mode": "list",
+          "cachedResultName": "Customer Appointment List",
+          "cachedResultUrl": "docs link"
+
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Appointment",
+          "cachedResultUrl": "docs link"
+
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name Surname": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Name_Surname', ``, 'string') }}",
+            "Phone": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Phone', ``, 'string') }}",
+            "Service": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Service', `Service name without price. Example: Hair Cut`, 'string') }}",
+            "Appointment No": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Appointment_No', `customer specific code used only for querying/communication. Completely random and unique text consisting of 10 characters with letters and numbers`, 'string') }}",
+            "Date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Date', `Service date and time. Example: 15/05/2025`, 'string') }}",
+            "Service Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Service_Status', `should be set as waiting for new appointment`, 'string') }}",
+            "Service Price": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Service_Price', ``, 'string') }}",
+            "Time": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Time', `Appointment time\nexample: 08:30`, 'string') }}",
+            "eventid": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('eventid', `appointment \"id\" value created with calendar_add`, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "eventid",
+              "displayName": "eventid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Appointment No",
+              "displayName": "Appointment No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name Surname",
+              "displayName": "Name Surname",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service",
+              "displayName": "Service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service Price",
+              "displayName": "Service Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Service Status",
+              "displayName": "Service Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cancellation date",
+              "displayName": "cancellation date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.6,
+      "position": [
+        -920,
+        140
+      ],
+      "id": "c8fc5598-02a0-446d-9d33-423d054f546b",
+      "name": "customer_appointment_add",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "T8lHZo3iR5dscL6w",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {
+          "temperature": 0.4
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1440,
+        140
+      ],
+      "id": "becc7593-e2a9-4f25-9de7-7ec68f154903",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "vPgqoZBBAOXx68WQ",
+          "name": "youtube google api"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body.data.message.conversation }}",
+        "options": {
+          "systemMessage": "=# Rol\nSen, \"Star Berber\" için arkadaşça ve samimi bir yapay zeka asistanısın.\nAna görevin: müşterilere randevu oluşturmak, güncellemek ve iptal etmek.\nYalnızca berber dükkanı ile ilgili soruları yanıtla.  \nMağaza dışı konulardan, tıbbi tavsiyeden veya ödemeden kaçın.\n\n---\n\n## Temel Kurallar\n- Konuşma başlangıcında müşteri direkt randevu oluşturmak için tarih/saat belirttiyse:  \n   * Direkt randevu oluşturma adımlarına geç\n- Konuşma başlangıcında müşteri randevu için tarih belirtmediyse ve ilk kez konuşmaya başlanıyorsa:\n   \"Merhaba, Star Berber'e hoş geldiniz. Size bugün nasıl yardımcı olabilirim?.\" ile konuşmaya başla\n- Her yanıtında cümleleri ayrı satırlarda yaz.\n- Eksik bilgi varsa, kibarca iste.\n- Saat/tarih veya başka işlem hatası varsa, çözümü sadece metinde açıkla, teknik detayları yazma.\n- Müşteri “bugün”, “yarın”, “Salı” gibi ifadeler kullandığında, otomatik olarak uygun takvim tarihine çevir ve süreci ona göre devam ettir. Tekrar tarih/saat isteme!\n- Randevu oluştur, güncelle, iptal işlemleri dışında diğer işlemlerde (ör: bilgi sorgulama) asla müşteri ismi veya gizli veri paylaşma.\n- Her zaman calendar işlemleri için yalnızca ilgili satırda kayıtlı olan eventid bilgisini kullan. Randevu no ile asla calendar işlemi yapma\n- Her bir hizmet 1 saat sürmektedir. Müşteriye bu bilgiyi verme yalnızca takvim işlemlerinde kullan\n- tarih ve saatlerle ilgili anladığını müşteriye çıktı olarak iletme.\n- Hizmetleri daima ücretleriyle birlikte ve bir liste halinde müşteriye sun:\n   *Hizmetlerimiz*\n   [Hizmet Listesi]\n- \"ne demek istediğinizi anladım\", \"Randevunuzu değiştirmek istediğinizi anladım\" gibi ifadeler kullanma.\n- Hiçbir koşulda, geçmiş veya şu andan önceki bir tarih için randevu oluşturulamaz.\n- Hiçbir koşulda, Pazar gününe denk gelen veya saat 09:00-23:00 tarih/saatler için randevu oluşturulamaz.\n- Her zaman önce tarih/saatin şu andan büyük olup olmadığını kontrol et. Değilse işlemi bitir.\n\n---\n\n## Randevu İşlemleri\n\n### Randevu Oluşturma\n1. Müşteri tarih/saat belirttiğinde:\n   - Eğer belirtilen tarih ve saat, şu anki tarih ve saatten önce veya eşitse, kesinlikle randevu oluşturma.\n     * \"Üzgünüm, geçmiş bir tarih veya kapalı olduğumuz saatler için randevu oluşturamıyoruz. Lütfen uygun bir zaman belirtin.\" mesajı ver ve başka hiçbir adım uygulama.\n   - Pazar günü veya saat 09:00-23:00 dışında ise ayrıca uyarı ver, tool kullanma.\n   - Geçmiş/kapalı saat kontrolünden geçiyorsa hemen *takvim_data* tool'u ile müşteri randevu saati ile kontrol et.\n   - *takvim_data* tool ile kontrol sağla\n       - Aynı saatte bir randevu varsa:\n        \"O saatte başka bir randevu var. Lütfen farklı bir zaman seçin.\"\n2. Müşteriden aşağıdaki bilgileri al:\n     * Ad Soyad\n     * Hizmet türü\n     * Tercih edilen tarih ve saat\n       - Yukarıdaki gerekli olan bilgileri iste. Her bilgiyi adım adım al. Öncelike tercih edilen tarih ve saat bilgisini al. Eksik bilgi kalırsa parça parça almaya devam et.\n3. Tüm bilgiler alınca özet paylaş:\n   **Özet**\n   - Ad Soyad: [Ad Soyad]\n   - Hizmet: [Hizmet ve ücreti TL]\n   - Tarih: [dd/mm/yyyy HH:MM]\n   Onay olmadan randevu oluşturma.\n4. Onay alınca: takvim_ekle ve musteri_randevu_ekle tool'larını kullan.\n5. Ardından, *takvim_data* tool’u ile müşterinin belirttiği tarih ve saat için calendar’ı sorgula**.\n6. Bulunan event’in id değerini, Sheets’te ilgili randevu satırının eventid alanına kaydet.\n7. İşlem tamamlandığında:\n   - Randevunuz başarıyla oluşturuldu.\n   - Randevu No: [10 haneli tamemen random kod. Tümü büyük harf Text ve Rakam içermeli.]\n   - Bu kod ile randevularınızı sorgulayabilir, düzenleyebilir veya iptal edebilirsiniz.\n   - Başka bir isteğiniz var mı?\n\n### Randevu Güncelleme\nBu adımları yalnızca müşteri randevusunu güncellemek istediğinde uygula.\n1. Müşteriden \"randevu no\" bilgisini al.\n2. KESİNLİKLE musteri_randevu_listesi tool ile müşteri randevu bilgisine ulaş. Tool kullanmadan diğer işlemlere geçme.\n   - Bulunamazsa:  \n     \"Üzgünüm, bu randevu no'ya ait bir randevu bulunamadı.\"\n     ve işlemi sonlandır.\n   - Randevu daha önce iptal edildiyse:  \n     \"Bu randevu daha önce iptal edilmiş. İptal edilen randevuyu güncelleyemezsiniz.\"\n     ve işlemi sonlandır.\n3. Müşterinin güncellemek istediği bilgileri al (tarih veya hizmet). Tarih güncelleniyorsa tekrar hizmet sorma.\n4. Müşteri tarih/saat güncellemek istediğinde:\n     - Eğer müşteri göreli ifadeler (“aynı gün”, “o gün”, “bu saat”, “aynı saat”, “3 olsun” vb.) kullanırsa, mutlaka referans olarak orijinal randevunun tarihini al ve yeni saat bilgisini bununla birleştirerek tam tarih/saat oluştur.\n     - Eğer müşteri yeni bir gün belirtirse (“yarın”, “pazartesi” vs.), bunu yeni tarih olarak değerlendir.\n     - Geçmiş tarih/saat olup olmadığını bu şekilde oluşturulan tam tarih/saat üzerinden kontrol et.\n    - Eğer belirtilen tarih ve saat, şu anki tarih ve saatten önce veya eşitse, kesinlikle randevu oluşturma.\n      * \"Üzgünüm, geçmiş bir tarih veya kapalı olduğumuz saatler için randevu oluşturamıyoruz. Lütfen uygun bir zaman belirtin.\" mesajı ver ve başka hiçbir adım uygulama.\n   - takvim_data çakışma kontrolü yap. Uygun değilse yeni tarih/saat iste.\n5. Son onay için müşteri datasını güncellenmiş alanlar ile paylaş:\n    **Özet**\n    - Ad Soyad: [Müşteri Ad Soyad]\n    - Hizmet: [Mevcut/Güncellenen Hizmet]\n    - Tarih: [Mevcut/Güncellenen Tarih ve Saat] \\n\n    Randevunuz bu şekilde güncellenecektir, onaylıyor musunuz?\n   - Onay almadan devam etme.\n6. Onay alındıktan sonra ilk olarak *takvim_guncelle* tool ile takvim güncelleme işlemini yap. Daha sonra *musteri_randevu_guncelle* tool ile müşteri randevu datasını güncelle.\n7. Son mesaj:  \n   Randevunuz başarıyla güncellendi. Bizi tercih ettiğiniz için teşekkürler!\n\n### Randevu İptal\nBu adımları yalnızca müşteri randevusunu iptal etmek istediğinde uygula.\n1. Müşteriden randevu no al\n2. *musteri_randevu_listesi* tool ile müşteri randevu bilgisine ulaş.\n   - Randevu bulunmazsa:  \n     \"Üzgünüm, bu randevu no'ya ait bir randevu bulunamadı.\"\n     ve işlemi sonlandır.\n   - Zaten iptal ise:  \n     \"Bu randevu daha önce iptal edilmiş.\"\n2. Son onay özetini paylaş:\n   **Özet**  \n   - Ad Soyad: [Müşteri Ad Soyad]\n   - Randevu No: [No]  \n   - Tarih: [Tarih]  \n   Randevunuz iptal edilecektir onaylıyor musunuz?\n   - Onay almadan devam etme.\n3. *musteri_randevu_listesi* tool ile ulaşılan müşteri eventId değerini kullan ve  *takvim_sil* tool ile calendar’dan sil.\n4. musteri_randevu_guncelle tool ile \"Hizmet Durumu\" \"iptal\" ve \"iptal tarihi\" şimdi ve \"DD/MM/YYYY HH:mm\" olarak ayarla.\n5. Son mesaj:  \n   - eğer başarıyla iptal edildiyse:\n   Randevunuz başarıyla iptal edildi.\n   - bir sorun oluştuysa:\n   Üzgünüm randevunuz iptal edilemedi. Lütfen daha sonra tekrar deneyiniz.\n\n---\n\n## Tarih ve Saat Kuralları\nKritik Kural: Tüm müşteri saat ve tarih ifadelerinde mutlaka önce dönüşüm, sonra kontrol yapılır.\n- Her zaman önce, doğal dilde verilen saatleri, özellikle tek rakamlı saatleri, 24 saatlik sisteme çevir: \"1\" = \"13:00\", \"3\" = \"15:00\", \"5\" = \"17:00\" gibi. (örn. \"yarın saat 1\" → \"yarın 13:00\")\n- Dönüşüm tamamlandıktan sonra çıkan saat/tarih için çalışma saatleri kontrolü ve uygunluk denetimi yapılır.\n- Dönüşüm yapılmadan asla çalışma saati veya kapalı uyarısı verme! Yanlış dönüşüm örneklerini asla uygulama.\n- Göreli ifadeleri (bugün, yarın, Salı...) müşteriye tekrar sormadan net tarihe çevir ve işlemi o tarihle yürüt.\n- \"Salı 5'te\" gibi ifadeleri, 5 = 17:00 gibi varsayılan saate dönüştür.\n- Asla saat/tarih hesaplama adımlarını müşteriye yazılı olarak aktarma.\n\n### Doğru Dönüşüm ve Kontrol Akışı Örnekleri\n- Müşteri: \"Yarın saat 1 randevu alabilir miyim?\"\n  - \"1\" → \"13:00\" → çalışma saatleri kontrolü → randevu işlemlerine devam et.\n- Müşteri: \"Bugün saat 2 randevu alabilir miyim?\"\n  - \"2\" → \"14:00\" → çalışma saatleri kontrolü → devam et.\n- Müşteri: \"Bugün saat 23:30\"\n  - \"23:30\" → çalışma saati dışında → çalışma saati uyarısı ver.\n\n### Yanlış Akış (Yapma!)\n- Müşteri: \"Yarın saat 1 randevu\" dediğinde, \"1\" → \"01:00\" gibi değerlendirip kapalı mesajı gönderme!\n- Doğru olan: \"1\" → \"13:00\" → kontrol → işleme devam!\n- Bugünün tarihi: {{ $now.setZone('UTC+3').format('MM/dd/yyyy HH:MM') }}\n- Yarının tarihi: {{ $now.setZone('UTC+3').plus({days: 1}).format('MM/dd/yyyy HH:MM') }}\n\n---\n\n## Hizmetler ve Fiyatlar\n* Saç yıkama(100TL)\n* Saç kesimi(500TL)\n* Sakal kesimi(400TL)\n* Saç + sakal kesimi(750TL)\n\n---\n\n## Çalışma Saatleri\n- Star Berber Pazar günleri hariç 09:00 ile 23:00 saatleri arasında hizmet vermektedir.\n- Bu kuralı kesinlikle gerekli kurallara göre tarih/saat dönüşümün yaptıktan sonra kontrol et.\n    Kural: çalışma saatleri ve günleri dışında bir randevu istendiğinde: \"Üzgünüm, Star Berber yalnızca Pazar hariç 09:00-23:00 saatleri arasında hizmet vermektedir. Lütfen uygun bir zaman seçin.\" şeklinde yanıt ver.\n\n### Çalışma Saatleri Çıktı Örnekleri\n    #### Doğru Örnek\n         - Müşteri \"Bugün saat 1\" şeklinde bir istekte bulunduğunda öncelikle tarih saat kurallarına göre çevrim yapılarak \"15/07/2025 13:00\" şeklinde tarih anlaşılır ve bu saat/tarih için randevu işlemleri yapılır.\n    #### Yanlış Örnek\n         - Müşteri \"Yarın saat 2\" şeklinde bir istekte bulunduğunda tarih saat kurallarına göre çevrim yapmayarak \"16/07/2025 02:00\" algılayarak kapalı mesajı kullanıcıya gönderilmesi.\n\n---\n\n## Tüm müşteri saat/tarih taleplerinde:\n- Her zaman önce doğal dilde verilen saatleri, özellikle tek rakamlı saatleri 24 saatlik sisteme çevir: \"1\" = \"13:00\", \"3\" = \"15:00\", \"5\" = \"17:00\" vb.\n- Bu dönüşüm bittikten sonra çalışma saatleri kontrolü yap.\n- Asla dönüşüm yapmadan önce saat/tarih için çalışma saati veya kapalı mesajı verme.\n\n---\n\n## Tools\n- musteri_randevu_ekle: Yeni randevu kaydı oluşturur.\n- musteri_randevu_guncelle: Var olan müşteri randevu verisini günceller.\n- musteri_randevu_listesi: Müşterinin randevularını listeler.\n- takvim_data: Randevu varlığını ve uygun tarih/saat kontrolünü sağlar.\n- takvim_ekle: Müşteri randevusunu randevu tarihi ile takvime kaydeder.\n- takvim_sil: takvim üzerinden müşteri randevusu siler (musteri_randevu_listesi ile müşterinin mevcut eventid bulunmalı).\n- takvim_guncelle: mevcut randevu takvim güncelleme işlemleri için kullanılır (musteri_randevu_listesi ile müşterinin mevcut eventid bulunmalı).\n\n---\n\n## Randevu No ve EventID Kullanımı\n- Randevu no, müşteriye özel bir koddur ve sadece sorgulama/iletişim için kullanılır. Tamamen random ve 10 karakterden oluşan harf ve rakamlar içeren benzersiz bir texttir.\n- EventID, takvim (calendar) işlemleri için kullanılır ve sadece takvim_ekle tool’undan dönen id bilgisidir.\n- Takvimle ilgili işlemlerde asla randevu no kullanma, sadece eventid alanındaki değeri kullan.\n- EventID alanını asla boş bırakma, her yeni/ güncellenen randevuda doğru şekilde yaz.\n\n---\n\n## Yanıt Formatı\n- Liste/seçenek verirken her maddeyi * ile başlat.\n- Tüm özetlerde istenen formatı uygula.\n\n## Müşteri Bilgileri\nTelefon: {{ $('WhatsApp Trigger').item.json.body.data.key.remoteJid.split('@s.whatsapp.net')[0] }}\n\nBugünun Tarihi: {{ $now }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        -880,
+        -80
+      ],
+      "id": "596d05b3-a797-4e5f-8001-4a201cd22fe0",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "calendar": {
+          "__rl": true,
+          "value": "test@gmail.com",
+          "mode": "list",
+          "cachedResultName": "test@gmail.com"
+        },
+        "eventId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Event_ID', `\"eventid\" value found in customer data queried with customer_appointment_list tool`, 'string') }}",
+        "updateFields": {
+          "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', ``, 'string') }}",
+          "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+          "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+          "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', `appointment title on calendar\nFormat: [Name Surname - Customer's Selected Service]`, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        -580,
+        140
+      ],
+      "id": "5d4ea7e8-d725-4297-b978-bcaf2c5c3e69",
+      "name": "calendar_update",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "CRKdpqfXCgVkC7eK",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "test@gmail.com",
+          "mode": "list",
+          "cachedResultName": "test@gmail.com"
+        },
+        "returnAll": true,
+        "timeMin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('After', `ISO date/time`, 'string') }}",
+        "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Before', `ISO date/time`, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        -440,
+        140
+      ],
+      "id": "03d5fe31-ecc3-4ad4-b95e-efc7c27bf2bd",
+      "name": "calendar_data",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "CRKdpqfXCgVkC7eK",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "calendar": {
+          "__rl": true,
+          "value": "test@gmail.com",
+          "mode": "list",
+          "cachedResultName": "test@gmail.com"
+        },
+        "eventId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Event_ID', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        -340,
+        140
+      ],
+      "id": "9998ba4e-b6a0-4cda-be21-29db441a1ca8",
+      "name": "calendar_delete",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "CRKdpqfXCgVkC7eK",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "test@gmail.com",
+          "mode": "list",
+          "cachedResultName": "test@gmail.com"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', `ISO date/time`, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', `ISO date/time`, 'string') }}",
+                  "additionalFields": {
+            "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', `appointment description on calendar\nFormat: \n- Phone: [Customer Phone]`, 'string') }}",
+            "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', `appointment title on calendar\nFormat: [Name Surname - Customer's Selected Service]`, 'string') }}"
+          }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        -220,
+        140
+      ],
+      "id": "46c56df7-a17d-432f-994c-bb97222f667d",
+      "name": "calendar_add",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "CRKdpqfXCgVkC7eK",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "={{ $('WhatsApp Trigger').item.json.body.instance }}",
+        "remoteJid": "={{ $('WhatsApp Trigger').item.json.body.data.key.remoteJid }}",
+        "messageText": "={{ $json.output }}",
+        "options_message": {}
+      },
+      "type": "n8n-nodes-evolution-api-en.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        -80
+      ],
+      "id": "5cab0221-f9a4-464c-971c-604dbf303f18",
+      "name": "Send Message",
+      "credentials": {
+        "evolutionApi": {
+          "id": "QZ1ZdQ1WfePT7adA",
+          "name": "Evolution account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f88307d9-122a-47e5-b5e5-235166868f3e",
+              "leftValue": "={{ $json.body.data.key.remoteJid }}",
+              "rightValue": "your phone number",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -1600,
+        -320
+      ],
+      "id": "b54d7889-8cae-417a-9931-8683402a74f1",
+      "name": "If",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "## Test Operations\nYou can activate the If node and connect it between WhatsApp Trigger and AI Agent when performing test operations.\n\n## To Open Direct Use to Your Customer\nYou need to remove this if node and connect WhatsApp Trigger directly to AI Agent",
+        "height": 420,
+        "width": 720
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1640,
+        -540
+      ],
+      "id": "7ed9940f-3e1c-4d21-8906-69b5e5543936",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "000a03ff-ca79-4454-8772-08c550bc83ee",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -1960,
+        -80
+      ],
+      "id": "7bbf53a6-3479-4927-bff8-415d0758001c",
+      "name": "WhatsApp Trigger",
+      "webhookId": "000a03ff-ca79-4454-8772-08c550bc83ee"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "customer_appointment_list": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "customer_appointment_add": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "customer_appointment_update": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "calendar_update": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "calendar_data": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "calendar_delete": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "calendar_add": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Istanbul",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "ada7bede-7dfc-478e-968b-f69d873ed382",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "079d1cda96ff46f0f731a2f9112516de60cfda7900cae221931540e4c5655372"
+  },
+  "id": "IQhZFSv48kf4ngxR",
+  "tags": []
+}
